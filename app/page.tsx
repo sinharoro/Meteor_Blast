@@ -1033,7 +1033,7 @@ export default function MeteorBlast() {
     window.addEventListener('keydown', handleKeyDown);
     window.addEventListener('keyup', handleKeyUp);
 
-    fetch(`${API_BASE}/leaderboard.php`)
+    fetch(`${API_BASE}/leaderboard.php`, { headers: { 'ngrok-skip-browser-warning': 'true' } })
       .then(r => r.json())
       .then(data => setLeaderboard(data))
       .catch(() => setLeaderboard([]));
@@ -1110,10 +1110,10 @@ export default function MeteorBlast() {
       try {
         await fetch(`${API_BASE}/submit_score.php`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'ngrok-skip-browser-warning': 'true' },
           body: JSON.stringify({ name, score: finalScore }),
         });
-        const res = await fetch(`${API_BASE}/leaderboard.php`);
+        const res = await fetch(`${API_BASE}/leaderboard.php`, { headers: { 'ngrok-skip-browser-warning': 'true' } });
         const data = await res.json();
         setLeaderboard(data);
       } catch {}
