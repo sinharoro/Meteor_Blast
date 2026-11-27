@@ -1077,9 +1077,9 @@ export default function MeteorBlast() {
   }, [updateGame, drawGame, updateLaserBeam]);
 
   const startGame = () => {
-    const name = (document.getElementById('player-initials') as HTMLInputElement)?.value || '';
-    setPlayerName(name.toUpperCase());
-    gameState.current.currentPlayerName = name.toUpperCase();
+    const name = ((document.getElementById('player-initials') as HTMLInputElement)?.value || '').trim().toUpperCase() || 'PILOT';
+    setPlayerName(name);
+    gameState.current.currentPlayerName = name;
     setShowLogin(false);
     gameState.current.running = true;
   };
